@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Progetto_PWM Activity</string>
+    <string name="url">"http://10.0.2.2:8080/Progetto_PWM/api/CatalogoJsonDTO.action"</string>
+    <string name="listtitle">JSON Books List:</string>
+    <string name="running">Running</string>
+    <string name="conser">Contacting Web Server!</string>
+    <string name="nodata">No data found!</string>
+    <string name="title_activity_main">Catalogo Activity</string>
+    <string name="hint_text">Enter user\'s ID</string>
+    <string name="button_text">View</string>
+</resources>

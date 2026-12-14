@@ -1,0 +1,69 @@
+package it.unirc.pwm.biblioteca;
+import it.unirc.pwm.biblioteca.model.Libro;
+import it.unirc.pwm.biblioteca.model.LibroJSONDAOImpl;
+import it.unirc.pwm.biblioteca.util.AsyncReq;
+import it.unirc.pwm.biblioteca.util.InternetConnection;
+
+import java.util.ArrayList;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+
+
+public class MainActivity extends Activity {
+    private static final String TAG="asyncTask Activity";
+
+    public final static String EXTRA_LIBRI = "it.unirc.pwm.biblioteca.Libri";
+
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    }
+
+    public void go(View view){
+        EditText editText = (EditText) findViewById(R.id.editText1);
+        String message = editText.getText().toString();
+        int id=0;
+        try{
+            id=Integer.parseInt(message);
+        } catch(Exception e){
+            Log.d(TAG,e.toString());
+        }
+
+        InternetConnection internetConnection=new InternetConnection(getString(R.string.url)+"?id="+id);
+        AsyncReq asyncReq=new AsyncReq(this, getString(R.string.running), getString(R.string.conser), getString(R.string.url));
+        asyncReq.execute(internetConnection);
+
+
+    }
+
+    public void setResult(String jsonString){
+
+        LibroJSONDAOImpl libroContractImpl=new LibroJSONDAOImpl();
+        ArrayList<Libro> libroList=libroContractImpl.getLibri(jsonString);
+
+        String[] libroListString;
+        if(libroList.isEmpty()){
+            libroListString=new String[1];
+            libroListString[0]=getString(R.string.nodata);
+        } else{
+            libroListString=new String[libroList.size()];
+            for(int i=0; i<libroList.size(); i++){
+                libroListString[i]=libroList.get(i).toString();
+                Log.d(TAG,libroListString[i]);
+            }
+        }
+        Intent intent = new Intent(this, ViewActivity.class);
+        intent.putExtra(EXTRA_LIBRI,libroListString);
+        startActivity(intent);
+    }
+
+
+}
