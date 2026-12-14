@@ -46,9 +46,25 @@ public class Libro {
 
     @Override
     public String toString() {
-        String autoriString = (autori != null) ? joinAutori(autori) : "";
+        String autoriString = (autori != null && !autori.isEmpty()) ? joinAutori(autori) : "";
         String stato = disponibilita ? "Disponibile" : "Non disponibile";
-        return titolo + " - " + autoriString + " (" + stato + ")";
+
+        StringBuilder riga1 = new StringBuilder();
+        riga1.append(titolo != null ? titolo : "");
+        if (!autoriString.isEmpty()) {
+            riga1.append(" — ").append(autoriString);
+        }
+
+        StringBuilder riga2 = new StringBuilder();
+        if (categoria != null && !categoria.trim().isEmpty()) {
+            riga2.append(categoria.trim()).append(" • ");
+        }
+        if (lingua != null && !lingua.trim().isEmpty()) {
+            riga2.append(lingua.trim()).append(" • ");
+        }
+        riga2.append(stato);
+
+        return riga1.toString() + "\n" + riga2.toString();
     }
 
     private static String joinAutori(ArrayList<String> lista) {

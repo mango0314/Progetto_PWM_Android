@@ -12,20 +12,17 @@ public class LibroJSONDAOImpl implements LibroJSONDAO {
 
     private static final String TAG = "JSON Activity";
 
-    public ArrayList<Libro> getLibri(String jsonString)
-    {
+    public ArrayList<Libro> getLibri(String jsonString) {
         ArrayList<Libro> libroList = new ArrayList<Libro>();
 
-        JSONArray jsonArray = null;
         try {
-            JSONObject jsonObject = new JSONObject(jsonString);
-            jsonArray = jsonObject.getJSONArray(LibroJSONContract.arrayName);
+            JSONArray jsonArray = new JSONArray(jsonString);
 
             for (int i = 0; i < jsonArray.length(); i++) {
-                jsonObject = jsonArray.getJSONObject(i);
+                JSONObject jsonObject = jsonArray.getJSONObject(i);
 
-                int id = Integer.parseInt(jsonObject.getString(LibroJSONContract.LibroObject.id));
-                String titolo = jsonObject.getString(LibroJSONContract.LibroObject.titolo);
+                int id = jsonObject.optInt(LibroJSONContract.LibroObject.id, 0);
+                String titolo = jsonObject.optString(LibroJSONContract.LibroObject.titolo, "");
                 String descrizione = jsonObject.optString(LibroJSONContract.LibroObject.descrizione, "");
                 String dataPubblicazione = jsonObject.optString(LibroJSONContract.LibroObject.dataPubblicazione, "");
                 int numeroPagine = jsonObject.optInt(LibroJSONContract.LibroObject.numeroPagine, 0);
@@ -47,7 +44,7 @@ public class LibroJSONDAOImpl implements LibroJSONDAO {
                         numeroPagine, disponibilita, isbn, lingua, editore, categoria, autori));
             }
         } catch (JSONException e) {
-            Log.e(TAG, e.getMessage() + e.getCause());
+            Log.e(TAG, "Errore parsing JSON: " + e.getMessage(), e);
         }
         return libroList;
     }
