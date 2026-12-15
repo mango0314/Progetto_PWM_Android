@@ -3,12 +3,12 @@
 
 
     <string name="app_name">Biblioteca Digitale</string>
-    <string name="url">http://10.0.2.2:8080/Progetto_PWM/api/CatalogoJsonDTO.action</string>
-    <string name="listtitle">JSON Books List:</string>
-    <string name="running">Running</string>
-    <string name="conser">Contacting Web Server!</string>
-    <string name="nodata">No data found!</string>
-    <string name="title_activity_main">Catalogo Activity</string>
+    <string name="url" translatable="false">http://10.0.2.2:8080/Progetto_PWM/api/CatalogoJsonDTO.action</string>
+    <string name="listtitle">Lista Libri JSON</string>
+    <string name="running">Caricamento</string>
+    <string name="conser">Contatto il Web Server!</string>
+    <string name="nodata">Nessun libro trovato!</string>
+    <string name="title_activity_main" translatable="false">Catalogo Activity</string>
     <string name="hint_text">Cerca per titolo</string>
-    <string name="button_text">View</string>
+    <string name="button_text">Invia</string>
 </resources>

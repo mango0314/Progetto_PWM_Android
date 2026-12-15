@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Biblioteca Digitale</string>
+    <string name="listtitle">JSON Books List:</string>
+    <string name="running">Running</string>
+    <string name="conser">Contacting Web Server!</string>
+    <string name="nodata">No book found!</string>
+    <string name="hint_text">Search by title</string>
+    <string name="button_text">View</string>
+</resources>
