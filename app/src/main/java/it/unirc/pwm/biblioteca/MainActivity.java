@@ -1,7 +1,7 @@
 package it.unirc.pwm.biblioteca;
 
 import it.unirc.pwm.biblioteca.model.Libro;
-import it.unirc.pwm.biblioteca.model.LibroJSONDAOImpl;
+import it.unirc.pwm.biblioteca.model.LibroJSONDAOFactory;
 import it.unirc.pwm.biblioteca.util.AsyncReq;
 import it.unirc.pwm.biblioteca.util.InternetConnection;
 
@@ -45,8 +45,7 @@ public class MainActivity extends Activity {
     }
 
     public void setResult(String jsonString) {
-        LibroJSONDAOImpl libroContractImpl = new LibroJSONDAOImpl();
-        ArrayList<Libro> libroList = libroContractImpl.getLibri(jsonString);
+        ArrayList<Libro> libroList = LibroJSONDAOFactory.getDAO().getLibri(jsonString);
 
         String[] libroListString;
         if (libroList.isEmpty()) {

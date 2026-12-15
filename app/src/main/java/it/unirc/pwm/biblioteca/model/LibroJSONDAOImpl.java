@@ -10,6 +10,7 @@ import android.util.Log;
 
 public class LibroJSONDAOImpl implements LibroJSONDAO {
 
+    protected LibroJSONDAOImpl() {}
     private static final String TAG = "JSON Activity";
 
     public ArrayList<Libro> getLibri(String jsonString) {
