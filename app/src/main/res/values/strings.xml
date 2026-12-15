@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">Progetto_PWM Activity</string>
+    <string name="app_name">Biblioteca Digitale</string>
     <string name="url">http://localhost:8080/Progetto_PWM_Locale/api/CatalogoJsonDTO.action</string>
     <string name="listtitle">JSON Books List:</string>
     <string name="running">Running</string>
