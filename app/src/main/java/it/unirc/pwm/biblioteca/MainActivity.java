@@ -13,18 +13,64 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
+
+
 
 public class MainActivity extends Activity {
-    private static final String TAG = "asyncTask Activity";
+    private static final String TAG = "Ricerca Libro Activity";
+
+    private static final String TAG_MENU = "Action Bar";
+
     public final static String EXTRA_LIBRI = "it.unirc.pwm.biblioteca.Libri";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        notify("onCreate");
     }
+
+    private void notify(String text) {
+        Log.d(TAG,text);
+        Toast.makeText(this, TAG+text, Toast.LENGTH_SHORT).show();
+
+
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        getMenuInflater().inflate(R.menu.main, menu);
+        return true;
+    }
+
+    public boolean onOptionsItemSelected(MenuItem item) {
+        // Handle presses on the action bar items
+        Log.d(TAG_MENU,"item "+item.getItemId());
+
+        int id = item.getItemId();
+
+        if (id == R.id.action_settings) {
+            openSettings();
+            return true;
+        }
+
+        //Aggiungere un blocco if per ogni caso presente
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void openSettings() {
+        Toast.makeText(this, "Option setting", Toast.LENGTH_LONG).show();
+    }
+
 
     public void go(View view) {
         EditText editText = (EditText) findViewById(R.id.editText1);

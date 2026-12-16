@@ -6,6 +6,7 @@
     <string name="url" translatable="false">http://10.0.2.2:8080/Progetto_PWM/api/CatalogoJsonDTO.action</string>
     <string name="listtitle">Lista Libri JSON</string>
     <string name="running">Caricamento</string>
+    <string name="action_settings">Impostazioni</string>
     <string name="conser">Contatto il Web Server!</string>
     <string name="nodata">Nessun libro trovato!</string>
     <string name="title_activity_main" translatable="false">Catalogo Activity</string>

@@ -10,6 +10,8 @@ import android.widget.ArrayAdapter;
 
 public class ViewActivity extends ListActivity {
 
+
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);

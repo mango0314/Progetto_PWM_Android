@@ -3,6 +3,7 @@
     <string name="app_name">Biblioteca Digitale</string>
     <string name="listtitle">JSON Books List:</string>
     <string name="running">Running</string>
+    <string name="action_settings">Settings</string>
     <string name="conser">Contacting Web Server!</string>
     <string name="nodata">No book found!</string>
     <string name="hint_text">Search by title</string>
