@@ -27,7 +27,7 @@ MainActivity.setResult() ◄── stringa JSON ◄─────────�
 |---|---|
 | **`AsyncTask` per la rete** | Le richieste di rete non possono girare sul thread UI (Android lancia `NetworkOnMainThreadException`). Il task esegue la chiamata in `doInBackground` e aggiorna l'interfaccia in `onPostExecute` |
 | **Classe `InternetConnection` dedicata** | Isola la logica HTTP (`HttpURLConnection`, timeout di 15 s, controllo del codice di risposta 200, chiusura dello stream nel `finally`) dalle Activity |
-| **Pattern DAO per il JSON** (`LibroJSONDAO` + `LibroJSONDAOImpl`) | L'Activity non sa come sono codificati i dati: il formato si può cambiare modificando solo l'implementazione |
+| **Pattern DAO e Factory per il JSON** (`LibroJSONDAO` + `LibroJSONDAOFactory` + `LibroJSONDAOImpl`) | L'Activity non sa come sono codificati i dati: il formato si può cambiare modificando solo l'implementazione |
 | **Classe `LibroJSONContract`** | Raccoglie in un solo punto i nomi dei campi JSON (`result`, `titolo`, `autori`, …), evitando stringhe sparse nel codice. È lo stesso approccio del *contract* usato nelle API Android |
 | **Parsing tollerante** | Uso di `optString`, `optInt`, `optBoolean` con valori di default: un campo mancante nella risposta non blocca l'app |
 | **Controllo di nullità in `onPostExecute`** | Evita crash se l'utente chiude l'app mentre la richiesta è in corso |
@@ -40,7 +40,7 @@ MainActivity.setResult() ◄── stringa JSON ◄─────────�
 
 - Programmazione asincrona su Android e gestione del thread UI
 - Comunicazione client-server su HTTP e consumo di dati JSON
-- Applicazione dei pattern DAO e *Contract* nel mobile
+- Applicazione dei pattern DAO, Factory e *Contract* nel mobile
 - Gestione di errori di rete, timeout e dati incompleti
 - Navigazione tra Activity con `Intent`
 
