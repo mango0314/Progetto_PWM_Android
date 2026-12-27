@@ -1,6 +1,6 @@
 # 📱 Biblioteca Digitale – App Android
 
-Client Android per consultare il catalogo della biblioteca. Interroga il backend web ([Biblioteca Digitale – Web](https://github.com/<utente>/<repo-web>)) via HTTP, riceve i dati in **JSON** e li mostra in una lista.
+Client Android per consultare il catalogo della biblioteca. Interroga il backend web ([Biblioteca Digitale – Web](https://github.com/mango0314/Libreria_Digitale)) via HTTP, riceve i dati in **JSON** e li mostra in una lista.
 
 **Stack:** Java · Android SDK · `HttpURLConnection` · `AsyncTask` · `org.json`
 
